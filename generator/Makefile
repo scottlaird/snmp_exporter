@@ -66,6 +66,9 @@ RARITAN2_URL      := https://cdn1.raritan.com/download/pdu-g2/4.3.10/PDU2_MIB_4.
 RARITAN_AM_URL    := https://cdn1.raritan.com/download/pdu-g2/4.3.10/AssetManagement_MIB_4.3.10_51837.txt
 INFRAPOWER_URL    := https://www.austin-hughes.com/wp-content/uploads/2021/05/IPD-03-S-MIB.zip
 LIEBERT_URL       := https://www.vertiv.com/globalassets/documents/software/monitoring/lgpmib-win_rev16_299461_0.zip
+EATON_EPDU_URL    := https://raw.githubusercontent.com/librenms/librenms/master/mibs/eaton/EATON-EPDU-MIB
+EATON_SENSOR_URL  := https://raw.githubusercontent.com/librenms/librenms/master/mibs/eaton/EATON-SENSOR-MIB
+EATON_OIDS_URL    := https://raw.githubusercontent.com/librenms/librenms/master/mibs/eaton/EATON-OIDS
 READYNAS_URL      := https://www.downloads.netgear.com/files/ReadyNAS/READYNAS-MIB.txt
 READYDATAOS_URL   := https://www.downloads.netgear.com/files/GDC/RD5200/READYDATA_MIB.zip
 SOPHOS_XG_URL     := https://docs.sophos.com/nsg/sophos-firewall/MIB/SOPHOS-XG-MIB.zip
@@ -177,6 +180,9 @@ mibs: \
   $(MIBDIR)/PDU_AssetManagement_MIB.txt \
   $(MIBDIR)/Infrapower-MIB.mib \
   $(MIBDIR)/LIEBERT_GP_PDU.MIB \
+  $(MIBDIR)/EATON-EPDU-MIB \
+  $(MIBDIR)/EATON-SENSOR-MIB \
+  $(MIBDIR)/EATON-OIDS \
   $(MIBDIR)/CyberPower.MIB \
   $(MIBDIR)/EAP.MIB \
   $(MIBDIR)/EAP-Client.MIB \
@@ -564,3 +570,15 @@ $(MIBDIR)/.yamaha-rt:
 	@find $(MIBDIR) -name 'yamaha-*.mib.txt' | xargs sed -i.bak -z -E 's/(DisplayString(, PhysAddress)?[[:space:]\n]*FROM )RFC1213-MIB/\1SNMPv2-TC/'
 	@rm $(MIBDIR)/yamaha-*.mib.txt.bak
 	@touch $(MIBDIR)/.yamaha-rt
+
+$(MIBDIR)/EATON-EPDU-MIB:
+	@echo ">> Downloading EATON-EPDU-MIB"
+	@curl $(CURL_OPTS) $(CURL_USER_AGENT) -o $(MIBDIR)/EATON-EPDU-MIB "$(EATON_EPDU_URL)"
+
+$(MIBDIR)/EATON-SENSOR-MIB:
+	@echo ">> Downloading EATON-SENSOR-MIB"
+	@curl $(CURL_OPTS) $(CURL_USER_AGENT) -o $(MIBDIR)/EATON-SENSOR-MIB "$(EATON_SENSOR_URL)"
+
+$(MIBDIR)/EATON-OIDS:
+	@echo ">> Downloading EATON-OIDS"
+	@curl $(CURL_OPTS) $(CURL_USER_AGENT) -o $(MIBDIR)/EATON-OIDS "$(EATON_OIDS_URL)"
