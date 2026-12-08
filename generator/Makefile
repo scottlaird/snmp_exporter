@@ -69,6 +69,8 @@ LIEBERT_URL       := https://www.vertiv.com/globalassets/documents/software/moni
 EATON_EPDU_URL    := https://raw.githubusercontent.com/librenms/librenms/master/mibs/eaton/EATON-EPDU-MIB
 EATON_SENSOR_URL  := https://raw.githubusercontent.com/librenms/librenms/master/mibs/eaton/EATON-SENSOR-MIB
 EATON_OIDS_URL    := https://raw.githubusercontent.com/librenms/librenms/master/mibs/eaton/EATON-OIDS
+OSPF_MIB_URL      := https://raw.githubusercontent.com/librenms/librenms/master/mibs/OSPF-MIB
+OSPFV3_MIB_URL    := https://raw.githubusercontent.com/librenms/librenms/master/mibs/OSPFV3-MIB
 READYNAS_URL      := https://www.downloads.netgear.com/files/ReadyNAS/READYNAS-MIB.txt
 READYDATAOS_URL   := https://www.downloads.netgear.com/files/GDC/RD5200/READYDATA_MIB.zip
 SOPHOS_XG_URL     := https://docs.sophos.com/nsg/sophos-firewall/MIB/SOPHOS-XG-MIB.zip
@@ -183,6 +185,8 @@ mibs: \
   $(MIBDIR)/EATON-EPDU-MIB \
   $(MIBDIR)/EATON-SENSOR-MIB \
   $(MIBDIR)/EATON-OIDS \
+  $(MIBDIR)/OSPF-MIB \
+  $(MIBDIR)/OSPFV3-MIB \
   $(MIBDIR)/CyberPower.MIB \
   $(MIBDIR)/EAP.MIB \
   $(MIBDIR)/EAP-Client.MIB \
@@ -582,3 +586,11 @@ $(MIBDIR)/EATON-SENSOR-MIB:
 $(MIBDIR)/EATON-OIDS:
 	@echo ">> Downloading EATON-OIDS"
 	@curl $(CURL_OPTS) $(CURL_USER_AGENT) -o $(MIBDIR)/EATON-OIDS "$(EATON_OIDS_URL)"
+
+$(MIBDIR)/OSPF-MIB:
+	@echo ">> Downloading OSPF-MIB"
+	@curl $(CURL_OPTS) $(CURL_USER_AGENT) -o $(MIBDIR)/OSPF-MIB "$(OSPF_MIB_URL)"
+
+$(MIBDIR)/OSPFV3-MIB:
+	@echo ">> Downloading OSPFV3-MIB"
+	@curl $(CURL_OPTS) $(CURL_USER_AGENT) -o $(MIBDIR)/OSPFV3-MIB "$(OSPFV3_MIB_URL)"

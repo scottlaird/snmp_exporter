@@ -1755,3 +1755,26 @@ modules:
         type: EnumAsInfo
       entPhySensorOperStatus:
         type: EnumAsStateSet
+
+# OSPF neighbor state (RFC 4750 OSPF-MIB, RFC 5643 OSPFV3-MIB).
+# ospfNbrState / ospfv3NbrState: 1 down, 2 attempt, 3 init, 4 twoWay,
+# 5 exchangeStart, 6 exchange, 7 loading, 8 full. A neighbor that dies drops
+# out of the table once its dead interval passes, so alert on the count of
+# full neighbors, not only on state. ospfv3NbrIfIndex is the link's local
+# ID, which Junos does not tie to ifIndex, so it gets no ifName lookup;
+# ospfv3NbrRtrId is the router ID as an integer.
+  ospf:
+    walk:
+      - OSPF-MIB::ospfRouterId
+      - OSPF-MIB::ospfNbrRtrId
+      - OSPF-MIB::ospfNbrState
+      - OSPF-MIB::ospfNbrEvents
+      - OSPFV3-MIB::ospfv3RouterId
+      - OSPFV3-MIB::ospfv3NbrState
+      - OSPFV3-MIB::ospfv3NbrEvents
+    lookups:
+      - source_indexes: [ospfNbrIpAddr, ospfNbrAddressLessIndex]
+        lookup: OSPF-MIB::ospfNbrRtrId
+    overrides:
+      ospfNbrRtrId:
+        ignore: true # Lookup metric
